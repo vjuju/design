@@ -19,6 +19,7 @@ piste, avec le script qui fabrique et la planche qui montre le résultat.
 | [`molecule/`](molecule/) | molécules vectorielles qui fusionnent comme des gouttes, un dégradé par molécule, en SVG — [planche](https://vjuju.github.io/design/molecule/) |
 | [`molecule/web/`](molecule/web/) | les mêmes molécules vivantes en WebGL2 : elles naissent, dérivent, fusionnent en dégradé et suivent le curseur — [en ligne](https://vjuju.github.io/design/molecule/web/) |
 | [`molecule/app/`](molecule/app/) | l'espace de discussion d'Organyzm redessiné avec les molécules : fil, Glia, Discussion / Base, clair / sombre |
+| [`souffle/`](souffle/) | identité visuelle tirée d'un portrait aux yeux fermés : palette mesurée sur l'image, symbole (halo, visage en dégradé, yeux fermés), typo, avatars générés, applications |
 
 ## Reskif (`sphere/`)
 

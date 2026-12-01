@@ -1,0 +1,20 @@
+/* Souffle — jetons de l'identité (nom provisoire).
+   Texte : sapin sur soleil ou crème ; crème sur sapin, indigo, violet ou mousse (WCAG AA).
+   Braise et rose : grands titres seulement (3:1). */
+:root {
+  --souffle-soleil: #F1A923;
+  --souffle-braise: #E8443E;
+  --souffle-rose:   #DE355F;
+  --souffle-violet: #4731A1;
+  --souffle-indigo: #1E3489;
+  --souffle-sapin:  #0B2635;
+  --souffle-mousse: #196862;
+  --souffle-creme:  #FBF3E4;
+
+  /* dégradé signature : toujours vertical, chaud en haut */
+  --souffle-visage: linear-gradient(180deg, #E8443E 0%, #DE355F 34%, #4731A1 70%, #1E3489 100%);
+  --souffle-halo: radial-gradient(circle at 50% 30%, #196862 0%, #0B2635 72%);
+
+  --souffle-titre: 'Fraunces', Georgia, serif;   /* axe SOFT à 100 */
+  --souffle-texte: 'DM Sans', system-ui, sans-serif;
+}

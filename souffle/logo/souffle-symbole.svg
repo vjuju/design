@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="visage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8443E"/><stop offset=".34" stop-color="#DE355F"/>
+      <stop offset=".7" stop-color="#4731A1"/><stop offset="1" stop-color="#1E3489"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".28" r=".7">
+      <stop offset="0" stop-color="#1F7A6C"/><stop offset=".55" stop-color="#0F3A44"/><stop offset="1" stop-color="#0B2635"/>
+    </radialGradient>
+    <radialGradient id="joue" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F1A923" stop-opacity=".55"/><stop offset="1" stop-color="#F1A923" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="frise" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <circle cx="100" cy="92" r="84" fill="url(#halo)" filter="url(#frise)"/>
+  <rect x="48" y="58" width="104" height="128" rx="52" fill="url(#visage)"/>
+  <ellipse cx="68" cy="124" rx="14" ry="10" fill="url(#joue)"/>
+  <ellipse cx="132" cy="124" rx="14" ry="10" fill="url(#joue)"/>
+  <path d="M64 110q11 10 22 0M114 110q11 10 22 0" fill="none" stroke="#0B2635" stroke-width="6" stroke-linecap="round"/>
+</svg>

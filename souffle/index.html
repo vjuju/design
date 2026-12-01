@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souffle — identité visuelle</title>
+<meta name="description" content="Une identité visuelle tirée d'un portrait aux yeux fermés : fond soleil, visage en dégradé braise → indigo, halo vert sapin. Palette, logo, typographie, texture et applications.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E8443E'/%3E%3Cstop offset='.55' stop-color='%234731A1'/%3E%3Cstop offset='1' stop-color='%231E3489'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23F1A923'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Cpath d='M20 30q5 5 10 0M34 30q5 5 10 0' fill='none' stroke='%230B2635' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..800,0..100&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+  /* ——— Jetons de la marque (fixes, quel que soit le thème) ——— */
+  :root {
+    --soleil: #F1A923;
+    --braise: #E8443E;
+    --rose:   #DE355F;
+    --violet: #4731A1;
+    --indigo: #1E3489;
+    --sapin:  #0B2635;
+    --mousse: #196862;
+    --creme:  #FBF3E4;
+
+    --visage: linear-gradient(180deg, var(--braise) 0%, var(--rose) 34%, var(--violet) 70%, var(--indigo) 100%);
+    --halo: radial-gradient(circle at 50% 30%, var(--mousse) 0%, var(--sapin) 72%);
+
+    --titre: 'Fraunces', Georgia, serif;
+    --texte: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* ——— Habillage de la planche (suit le thème) ——— */
+    --paper: var(--creme);
+    --ink: var(--sapin);
+    --muted: #5b6366;
+    --rule: #e6dccb;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #08151d;
+      --ink: #f6eedf;
+      --muted: #97a3a6;
+      --rule: #1b2f3a;
+      --card: #0e202a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #08151d;
+    --ink: #f6eedf;
+    --muted: #97a3a6;
+    --rule: #1b2f3a;
+    --card: #0e202a;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 var(--texte);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  /* grain de peinture posé sur toute la page */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    opacity: .16; mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grain { mix-blend-mode: soft-light; opacity: .3; } }
+  :root[data-theme="dark"] .grain { mix-blend-mode: soft-light; opacity: .3; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  h1, h2, h3 { font-family: var(--titre); font-variation-settings: "SOFT" 100; font-weight: 500; letter-spacing: -.02em; margin: 0; }
+  h2 { font-size: clamp(32px, 6vw, 56px); line-height: 1.02; }
+  h3 { font-size: 22px; line-height: 1.2; }
+  .kicker { font: 600 12px/1 var(--texte); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .lede { max-width: 60ch; color: var(--muted); margin: 16px 0 0; }
+
+  section { padding: 88px 0; border-top: 1px solid var(--rule); }
+  section > .wrap > header { margin-bottom: 40px; }
+  section > .wrap > header .kicker { display: block; margin-bottom: 14px; }
+
+  /* ——— Ouverture ——— */
+  .hero {
+    background: var(--soleil);
+    color: var(--sapin);
+    padding: 40px 0 72px;
+    overflow: hidden;
+  }
+  .hero .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; }
+  .hero .top a { text-decoration: none; font-weight: 600; }
+  .hero .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; margin-top: 48px; }
+  .hero h1 {
+    font-size: clamp(72px, 17vw, 200px);
+    line-height: .82; font-weight: 400; letter-spacing: -.045em;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+  .hero h1 i { font-style: italic; font-weight: 300; }
+  .hero p.base { font-family: var(--titre); font-style: italic; font-size: clamp(20px, 3vw, 28px); line-height: 1.25; margin: 28px 0 0; max-width: 22ch; }
+  .hero .note { margin-top: 28px; font-size: 14px; max-width: 48ch; opacity: .85; }
+  .hero .mark { width: min(100%, 440px); justify-self: center; }
+  .hero .mark svg { width: 100%; height: auto; overflow: visible; }
+
+  .breathe { animation: souffle 7s ease-in-out infinite; transform-origin: 50% 60%; transform-box: fill-box; }
+  @keyframes souffle { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.035); } }
+  @media (prefers-reduced-motion: reduce) { .breathe { animation: none; } }
+
+  /* ——— Intention ——— */
+  .piliers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pilier { background: var(--card); border-radius: 22px; padding: 28px; border: 1px solid var(--rule); }
+  .pilier .ico { width: 64px; height: 64px; margin-bottom: 20px; }
+  .pilier p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
+  .pilier b { color: var(--ink); font-weight: 600; }
+
+  /* ——— Palette ——— */
+  .palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sw { border-radius: 20px; overflow: hidden; background: var(--card); border: 1px solid var(--rule); }
+  .sw .chip { height: 128px; display: flex; align-items: flex-end; padding: 14px; font: 600 13px/1 var(--texte); }
+  .sw .meta { padding: 14px 16px 16px; font-size: 14px; }
+  .sw .meta strong { font-family: var(--titre); font-size: 20px; font-weight: 500; display: block; }
+  .sw .meta code { font-size: 13px; color: var(--muted); }
+  .sw .meta span { display: block; color: var(--muted); margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+  .ratio { display: flex; height: 22px; border-radius: 999px; overflow: hidden; margin-top: 28px; }
+  .ratio div { height: 100%; }
+  .ratio-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+  /* ——— Dégradé ——— */
+  .degrade { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .bar { border-radius: 24px; min-height: 360px; background: var(--visage); position: relative; overflow: hidden; }
+  .bar .stops { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; color: var(--creme); font: 600 13px/1 var(--texte); }
+  .regles { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; align-content: start; }
+  .regles li { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 18px 20px; font-size: 15.5px; }
+  .regles li b { display: block; font-family: var(--titre); font-weight: 500; font-size: 19px; margin-bottom: 4px; }
+  .regles .non { display: flex; gap: 10px; margin-top: 12px; }
+  .regles .non i { flex: 1; height: 34px; border-radius: 8px; position: relative; }
+  .regles .non i::after { content: "×"; position: absolute; right: 6px; top: 2px; font: 700 18px/1 var(--texte); color: var(--creme); }
+
+  /* ——— Logo ——— */
+  .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .logo-card { border-radius: 22px; aspect-ratio: 1 / 1; display: grid; place-items: center; position: relative; padding: 24px; }
+  .logo-card .lbl { position: absolute; left: 16px; bottom: 14px; font: 600 12px/1 var(--texte); letter-spacing: .1em; text-transform: uppercase; }
+  .logo-card svg { width: 62%; height: auto; overflow: visible; }
+  .lockup { display: flex; align-items: center; gap: 14px; }
+  .lockup svg { width: 64px; }
+  .lockup span { font-family: var(--titre); font-size: 44px; letter-spacing: -.03em; font-variation-settings: "SOFT" 100; line-height: 1; }
+  .sizes { display: flex; align-items: end; gap: 28px; flex-wrap: wrap; margin-top: 28px; padding: 24px; border-radius: 22px; border: 1px solid var(--rule); background: var(--card); }
+  .sizes figure { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+  .sizes figure svg { margin: 0 auto 8px; }
+  .construction { margin-top: 28px; display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; }
+  .construction svg { width: 100%; height: auto; background: var(--card); border-radius: 22px; border: 1px solid var(--rule); }
+  .construction p { color: var(--muted); margin: 0 0 10px; }
+  .construction p b { color: var(--ink); }
+
+  /* ——— Typo ——— */
+  .typo { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+  .spec { background: var(--card); border: 1px solid var(--rule); border-radius: 22px; padding: 28px; }
+  .spec .big { font-family: var(--titre); font-variation-settings: "SOFT" 100; font-size: clamp(64px, 11vw, 128px); line-height: .9; letter-spacing: -.04em; }
+  .spec .big i { font-weight: 300; }
+  .spec .alpha { font-family: var(--titre); font-size: 22px; margin-top: 18px; color: var(--muted); word-break: break-all; }
+  .spec .sans { font-family: var(--texte); font-size: 46px; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+  .spec p { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+  .echelle { margin-top: 20px; display: grid; gap: 4px; }
+  .echelle div { display: flex; align-items: baseline; gap: 16px; border-top: 1px solid var(--rule); padding: 10px 0; }
+  .echelle small { width: 64px; flex: none; color: var(--muted); font-size: 12px; }
+
+  /* ——— Portraits ——— */
+  .portraits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .portraits svg { width: 100%; height: auto; border-radius: 18px; }
+  .portraits-ctl { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button.cta {
+    font: 600 15px/1 var(--texte); border: 0; cursor: pointer;
+    padding: 14px 22px; border-radius: 999px; color: var(--creme);
+    background: var(--visage); background-size: 100% 220%; background-position: 0 0;
+    transition: background-position .6s ease, transform .2s ease;
+  }
+  button.cta:hover { background-position: 0 100%; }
+  button.cta:active { transform: scale(.97); }
+  button.cta:focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; }
+
+  /* ——— Applications ——— */
+  .apps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .app { border-radius: 22px; overflow: hidden; position: relative; }
+  .app .cap { position: absolute; left: 16px; bottom: 14px; font: 600 11px/1 var(--texte); letter-spacing: .12em; text-transform: uppercase; }
+
+  .affiche { grid-column: span 5; aspect-ratio: 2 / 3; background: var(--soleil); color: var(--sapin); padding: 26px; display: flex; flex-direction: column; }
+  .affiche svg { width: 88%; margin: auto auto 0; overflow: visible; }
+  .affiche .t { font-family: var(--titre); font-variation-settings: "SOFT" 100; font-size: clamp(30px, 4.4vw, 48px); line-height: .95; letter-spacing: -.03em; }
+  .affiche .t i { font-weight: 300; }
+  .affiche .d { font-size: 13px; margin-top: 10px; display: flex; justify-content: space-between; }
+
+  .apps > * { min-width: 0; }
+  .col7 { grid-column: span 7; display: grid; gap: 20px; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); }
+  .cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .carte { aspect-ratio: 85 / 55; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 2px rgba(11,38,53,.08), 0 14px 30px rgba(11,38,53,.12); }
+  .carte.recto { background: var(--sapin); color: var(--creme); align-items: flex-start; }
+  .carte.recto svg { width: 46px; }
+  .carte.recto .n { font-family: var(--titre); font-size: 22px; font-variation-settings: "SOFT" 100; }
+  .carte.verso { background: var(--creme); color: var(--sapin); font-size: 12px; line-height: 1.5; position: relative; overflow: hidden; }
+  .carte.verso .n { font-family: var(--titre); font-size: 19px; }
+  .carte.verso::after { content: ""; position: absolute; right: -30px; bottom: -60px; width: 140px; height: 140px; border-radius: 50%; background: var(--visage); }
+
+  .post { aspect-ratio: auto; min-height: 280px; background: var(--visage); color: var(--creme); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .post q { font-family: var(--titre); font-style: italic; font-variation-settings: "SOFT" 100; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.15; quotes: "« " " »"; max-width: 20ch; }
+  .post .who { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .post .who svg { width: 34px; }
+
+  .ui { grid-column: span 12; background: var(--creme); color: var(--sapin); padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border: 1px solid var(--rule); }
+  .ui .phone { background: #fff; border-radius: 28px; padding: 22px; box-shadow: 0 20px 50px rgba(11,38,53,.14); max-width: 360px; justify-self: center; width: 100%; }
+  .ui .phone header { display: flex; justify-content: space-between; align-items: center; }
+  .ui .phone header svg { width: 32px; }
+  .ui .phone h4 { font-family: var(--titre); font-weight: 500; font-size: 28px; line-height: 1.05; letter-spacing: -.02em; margin: 22px 0 6px; }
+  .ui .phone p { color: #5b6366; font-size: 14px; margin: 0 0 18px; }
+  .ui .rituel { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 16px; background: var(--creme); margin-bottom: 10px; font-size: 14px; }
+  .ui .rituel i { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+  .ui .rituel small { display: block; color: #5b6366; }
+  .ui .phone button { width: 100%; margin-top: 10px; }
+  .ui .elts { display: grid; gap: 16px; align-content: center; }
+  .ui .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tag { font: 600 12px/1 var(--texte); padding: 8px 12px; border-radius: 999px; }
+  .ghost { font: 600 15px/1 var(--texte); padding: 13px 21px; border-radius: 999px; border: 1.5px solid var(--sapin); background: transparent; color: var(--sapin); cursor: pointer; }
+  .respire { display: flex; align-items: center; gap: 16px; background: var(--soleil); border-radius: 18px; padding: 16px 18px; }
+  .respire .dot { width: 46px; height: 46px; border-radius: 50%; background: var(--visage); flex: none; }
+  .respire.on .dot { animation: souffle-dot 8s ease-in-out infinite; }
+  @keyframes souffle-dot { 0%,100% { transform: scale(.7); } 50% { transform: scale(1.15); } }
+
+  footer.credits { padding: 48px 0 80px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+  footer.credits p { max-width: 70ch; margin: 0 0 10px; }
+
+  /* ——— Mobile ——— */
+  @media (max-width: 860px) {
+    .hero .grid, .degrade, .typo, .construction, .ui { grid-template-columns: 1fr; }
+    .hero .mark { width: min(78%, 340px); order: -1; }
+    .piliers { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: repeat(2, 1fr); }
+    .logos { grid-template-columns: 1fr 1fr; }
+    .portraits { grid-template-columns: repeat(3, 1fr); }
+    .affiche, .col7 { grid-column: span 12; }
+    .bar { min-height: 220px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    .cartes { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Définitions SVG partagées : dégradés, halo frisé, grain -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="visage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8443E"/>
+      <stop offset=".34" stop-color="#DE355F"/>
+      <stop offset=".7" stop-color="#4731A1"/>
+      <stop offset="1" stop-color="#1E3489"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".28" r=".7">
+      <stop offset="0" stop-color="#1F7A6C"/>
+      <stop offset=".55" stop-color="#0F3A44"/>
+      <stop offset="1" stop-color="#0B2635"/>
+    </radialGradient>
+    <radialGradient id="joue" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F1A923" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#F1A923" stop-opacity="0"/>
+    </radialGradient>
+    <!-- bord frisé du halo : du bruit qui déplace le contour -->
+    <filter id="frise" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="frise-doux" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Le symbole : un halo, un visage, deux yeux fermés -->
+    <symbol id="marque" viewBox="0 0 200 200">
+      <circle cx="100" cy="92" r="84" fill="url(#halo)" filter="url(#frise)"/>
+      <rect x="48" y="58" width="104" height="128" rx="52" fill="url(#visage)"/>
+      <ellipse cx="68" cy="124" rx="14" ry="10" fill="url(#joue)"/>
+      <ellipse cx="132" cy="124" rx="14" ry="10" fill="url(#joue)"/>
+      <path d="M64 110q11 10 22 0M114 110q11 10 22 0" fill="none" stroke="#0B2635" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <!-- Version réduite : pas de halo, pas de frisé — lisible à 16 px -->
+    <symbol id="pastille" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="url(#visage)"/>
+      <path d="M17 30q6.5 6 13 0M34 30q6.5 6 13 0" fill="none" stroke="#0B2635" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mono" viewBox="0 0 200 200">
+      <circle cx="100" cy="92" r="84" fill="currentColor" opacity=".28" filter="url(#frise)"/>
+      <rect x="48" y="58" width="104" height="128" rx="52" fill="currentColor"/>
+      <path d="M64 110q11 10 22 0M114 110q11 10 22 0" fill="none" stroke="var(--mono-yeux, #F1A923)" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="grain" aria-hidden="true" width="100%" height="100%">
+  <filter id="bruit"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#bruit)"/>
+</svg>
+
+<!-- ——— Ouverture ——— -->
+<div class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a href="../">← design / bac à sable</a>
+      <span class="kicker" style="color:inherit;opacity:.75">Piste d'identité · nom provisoire</span>
+    </div>
+    <div class="grid">
+      <div>
+        <h1>Souf<i>fle</i></h1>
+        <p class="base">Fermer les yeux pour mieux se relier.</p>
+        <p class="note">Une identité tirée d'un portrait aux yeux fermés : un fond soleil, un visage qui passe de la braise à l'indigo, un halo vert sapin aux bords frisés. Tout le système part de ces trois gestes.</p>
+      </div>
+      <div class="mark">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Le symbole : un visage aux yeux fermés dans un halo vert"><use href="#marque" class="breathe"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ——— Intention ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">01 · Intention</span>
+      <h2>Trois gestes, trois liens</h2>
+      <p class="lede">L'image ne raconte pas un produit, elle raconte un état : le calme de quelqu'un qui s'écoute. C'est ce qui en fait une bonne base pour une marque qui veut relier — à soi, aux autres, à la nature.</p>
+    </header>
+    <div class="piliers">
+      <div class="pilier">
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FBF3E4" stroke="#0B2635" stroke-width="1.5" stroke-dasharray="2 4"/><path d="M14 32q9 9 18 0M32 32q9 9 18 0" fill="none" stroke="#0B2635" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Les yeux fermés</h3>
+        <p><b>Le lien à soi.</b> Le regard est tourné vers l'intérieur. Dans le logo, deux arcs suffisent : on reconnaît un visage apaisé avant de reconnaître une lettre.</p>
+      </div>
+      <div class="pilier">
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="4" width="48" height="56" rx="24" fill="url(#visage)"/></svg>
+        <h3>Le visage en dégradé</h3>
+        <p><b>Le lien aux autres.</b> La peau passe de la chaleur (braise, rose) à la profondeur (violet, indigo). Pas une seule couleur de peau : toutes à la fois. Chacun peut s'y voir.</p>
+      </div>
+      <div class="pilier">
+        <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#F1A923"/><circle cx="32" cy="30" r="22" fill="url(#halo)" filter="url(#frise-doux)"/></svg>
+        <h3>Le halo et le soleil</h3>
+        <p><b>Le lien à la nature.</b> Le vert sapin et sa mousse évoquent une canopée, le fond safran une lumière de fin de journée. La tête est littéralement entourée de forêt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— Palette ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">02 · Palette</span>
+      <h2>Prélevée dans l'image</h2>
+      <p class="lede">Chaque couleur a été mesurée sur l'illustration (fond, front, oreille, barbe, cou, cheveux), puis ajoutée d'un crème pour respirer. Les rapports de contraste sont ceux du WCAG.</p>
+    </header>
+    <div class="palette">
+      <div class="sw"><div class="chip" style="background:var(--soleil);color:var(--sapin)">Sapin dessus · 7,8:1</div><div class="meta"><strong>Soleil</strong><code>#F1A923</code><span>Le fond. La couleur qu'on reconnaît de loin.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--braise);color:var(--sapin)">Grands titres seulement</div><div class="meta"><strong>Braise</strong><code>#E8443E</code><span>Le front, la chaleur. Haut du dégradé.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--rose);color:var(--creme)">Grands titres seulement</div><div class="meta"><strong>Rose</strong><code>#DE355F</code><span>Les oreilles, les lèvres. Accent rare.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--violet);color:var(--creme)">Crème dessus · 8,6:1</div><div class="meta"><strong>Violet</strong><code>#4731A1</code><span>Le cou. Le passage du chaud au profond.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--indigo);color:var(--creme)">Crème dessus · 10:1</div><div class="meta"><strong>Indigo</strong><code>#1E3489</code><span>La barbe. Bas du dégradé, liens, boutons.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--sapin);color:var(--creme)">Crème dessus · 14:1</div><div class="meta"><strong>Sapin</strong><code>#0B2635</code><span>Les cheveux, les sourcils. Le « noir » de la marque : texte, yeux.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--mousse);color:var(--creme)">Crème dessus · 6:1</div><div class="meta"><strong>Mousse</strong><code>#196862</code><span>Le reflet vert du halo. Nature, succès.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--creme);color:var(--sapin);border-bottom:1px solid var(--rule)">Sapin dessus · 14:1</div><div class="meta"><strong>Crème</strong><code>#FBF3E4</code><span>Ajoutée : le papier, l'espace pour lire.</span></div></div>
+    </div>
+    <div class="ratio" aria-hidden="true">
+      <div style="flex:40;background:var(--soleil)"></div>
+      <div style="flex:22;background:var(--creme);"></div>
+      <div style="flex:18;background:var(--sapin)"></div>
+      <div style="flex:12;background:var(--visage)"></div>
+      <div style="flex:5;background:var(--mousse)"></div>
+      <div style="flex:3;background:var(--rose)"></div>
+    </div>
+    <div class="ratio-legend"><span>Dosage indicatif :</span><span>soleil 40 %</span><span>crème 22 %</span><span>sapin 18 %</span><span>dégradé 12 %</span><span>mousse 5 %</span><span>rose 3 %</span></div>
+  </div>
+</section>
+
+<!-- ——— Dégradé ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">03 · Dégradé signature</span>
+      <h2>De la tête au cœur</h2>
+      <p class="lede">Le dégradé du visage est l'élément le plus propre à cette identité. Il ne s'utilise que d'une façon, pour rester reconnaissable.</p>
+    </header>
+    <div class="degrade">
+      <div class="bar" role="img" aria-label="Dégradé vertical de braise à indigo">
+        <div class="stops"><span>Braise #E8443E · 0 %</span><span>Rose #DE355F · 34 %</span><span>Violet #4731A1 · 70 %</span><span>Indigo #1E3489 · 100 %</span></div>
+      </div>
+      <ul class="regles">
+        <li><b>Toujours vertical</b>Chaud en haut, profond en bas — comme la lumière sur le visage. On ne le tourne pas.</li>
+        <li><b>Dans une forme ronde</b>Pastille, visage, bouton en pilule, cercle. Jamais en aplat plein écran derrière du texte courant.</li>
+        <li><b>Texte crème uniquement</b>Sur le bas du dégradé (violet, indigo). Le haut braise ne porte que de grands titres.</li>
+        <li><b>À éviter</b>
+          <div class="non">
+            <i style="background:linear-gradient(90deg,#E8443E,#1E3489)" title="horizontal"></i>
+            <i style="background:linear-gradient(180deg,#1E3489,#E8443E)" title="inversé"></i>
+            <i style="background:linear-gradient(180deg,#E8443E,#196862)" title="vers le vert"></i>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ——— Logo ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">04 · Symbole</span>
+      <h2>Un visage qui respire</h2>
+      <p class="lede">Un halo frisé, un visage en pilule, deux yeux fermés. Assez simple pour être dessiné de mémoire, assez humain pour ne pas ressembler à une app.</p>
+    </header>
+    <div class="logos">
+      <div class="logo-card" style="background:var(--soleil);color:var(--sapin)">
+        <svg viewBox="0 0 200 200" aria-label="Symbole sur soleil" role="img"><use href="#marque"/></svg>
+        <span class="lbl">Principal · sur soleil</span>
+      </div>
+      <div class="logo-card" style="background:var(--creme);color:var(--sapin);border:1px solid var(--rule)">
+        <svg viewBox="0 0 200 200" aria-label="Symbole sur crème" role="img"><use href="#marque"/></svg>
+        <span class="lbl">Sur crème</span>
+      </div>
+      <div class="logo-card" style="background:var(--sapin);color:var(--creme);--mono-yeux:#0B2635">
+        <svg viewBox="0 0 200 200" aria-label="Symbole monochrome crème sur sapin" role="img" style="color:#FBF3E4"><use href="#mono"/></svg>
+        <span class="lbl">Monochrome · une encre</span>
+      </div>
+    </div>
+
+    <div class="sizes" style="justify-content:space-between">
+      <div class="lockup"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#marque"/></svg><span>Souffle</span></div>
+      <div style="display:flex;gap:28px;align-items:end;flex-wrap:wrap">
+        <figure><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true"><use href="#marque"/></svg>96 px</figure>
+        <figure><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><use href="#pastille"/></svg>48 px · pastille</figure>
+        <figure><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#pastille"/></svg>32 px</figure>
+        <figure><svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#pastille"/></svg>16 px</figure>
+      </div>
+    </div>
+
+    <div class="construction">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Construction du symbole">
+        <circle cx="100" cy="92" r="84" fill="none" stroke="#1F7A6C" stroke-dasharray="3 4"/>
+        <rect x="48" y="58" width="104" height="128" rx="52" fill="none" stroke="#DE355F" stroke-dasharray="3 4"/>
+        <line x1="100" y1="4" x2="100" y2="196" stroke="#97a3a6" stroke-width=".6"/>
+        <line x1="4" y1="110" x2="196" y2="110" stroke="#97a3a6" stroke-width=".6"/>
+        <path d="M64 110q11 10 22 0M114 110q11 10 22 0" fill="none" stroke="#1E3489" stroke-width="6" stroke-linecap="round"/>
+        <text x="8" y="16" font-size="9" fill="#97a3a6" font-family="DM Sans, sans-serif">halo r = 84</text>
+        <text x="110" y="196" font-size="9" fill="#97a3a6" font-family="DM Sans, sans-serif">visage 104 × 128</text>
+      </svg>
+      <div>
+        <p><b>Le halo</b> est un cercle dont le bord est déplacé par un bruit fractal : on retrouve la texture des cheveux peints sans dessiner une seule mèche.</p>
+        <p><b>Le visage</b> est une pilule de proportion 13 : 16, posée dans le tiers bas du halo. Il porte le dégradé signature.</p>
+        <p><b>Les yeux</b> sont deux arcs identiques, à hauteur des deux cinquièmes du visage, trait rond. C'est le seul élément qui doit survivre à toutes les tailles : sous 48 px, le halo disparaît et il ne reste que la pastille.</p>
+        <p><b>Zone de protection :</b> la largeur d'un œil tout autour du symbole.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— Typographie ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">05 · Typographie</span>
+      <h2>Une voix douce, un texte net</h2>
+      <p class="lede">Deux familles libres (Google Fonts). Un serif aux formes molles pour la voix de la marque, un sans-serif sobre pour tout le reste.</p>
+    </header>
+    <div class="typo">
+      <div class="spec">
+        <span class="kicker">Titres · Fraunces, axe SOFT à 100</span>
+        <div class="big">Respi<i>rer</i></div>
+        <div class="alpha">Aa Bb Cc Dd Ee Ff Gg — <i>à é è ç œ « » 0123</i></div>
+        <p>Les terminaisons arrondies répondent aux formes du visage. L'italique léger sert à la ponctuation émotionnelle : un mot, jamais une phrase entière.</p>
+        <div class="echelle">
+          <div><small>Display</small><span style="font-family:var(--titre);font-size:40px;line-height:1;font-variation-settings:'SOFT' 100">Se relier</span></div>
+          <div><small>H2</small><span style="font-family:var(--titre);font-size:28px;line-height:1.1;font-variation-settings:'SOFT' 100">Prendre le temps</span></div>
+          <div><small>Citation</small><span style="font-family:var(--titre);font-style:italic;font-size:21px;font-variation-settings:'SOFT' 100">On ne voit bien qu'en fermant les yeux.</span></div>
+        </div>
+      </div>
+      <div class="spec">
+        <span class="kicker">Texte · DM Sans</span>
+        <div class="sans" style="margin-top:14px">Aa 123</div>
+        <p style="color:var(--ink);font-size:17px">Le texte courant se compose en DM Sans 17 px, interligne 1,6, sapin sur crème. Les boutons et étiquettes passent en graisse 600.</p>
+        <div class="echelle">
+          <div><small>Corps</small><span style="font-size:17px">Texte courant, 17 / 27</span></div>
+          <div><small>Petit</small><span style="font-size:14px">Légendes, 14 / 22</span></div>
+          <div><small>Étiquette</small><span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase">Rubrique</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ——— Portraits ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">06 · Portraits</span>
+      <h2>Chacun différent, même famille</h2>
+      <p class="lede">Le symbole devient un système d'avatars : la forme du halo, celle du visage et la teinte varient, les yeux restent fermés. Utile pour une communauté, des témoignages, des profils — sans photo.</p>
+    </header>
+    <div class="portraits" id="portraits" aria-label="Portraits générés"></div>
+    <div class="portraits-ctl">
+      <button class="cta" id="regen" type="button">Faire naître d'autres visages</button>
+    </div>
+  </div>
+</section>
+
+<!-- ——— Applications ——— -->
+<section>
+  <div class="wrap">
+    <header>
+      <span class="kicker">07 · Applications</span>
+      <h2>Le système en usage</h2>
+      <p class="lede">Une affiche, une carte de visite, une publication, un écran. Les textes sont des exemples.</p>
+    </header>
+    <div class="apps">
+      <div class="app affiche">
+        <div class="t">Une heure<br>pour <i>soi</i>,<br>ensemble.</div>
+        <div class="d"><span>Cercle de respiration</span><span>Sam. 10 h</span></div>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#marque" class="breathe"/></svg>
+      </div>
+      <div class="col7">
+        <div class="cartes">
+          <div class="carte recto">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#marque"/></svg>
+            <span class="n">Souffle</span>
+          </div>
+          <div class="carte verso">
+            <div><span class="n">Prénom Nom</span><br>Fondateur</div>
+            <div>bonjour@souffle.fr<br>06 00 00 00 00</div>
+          </div>
+        </div>
+        <div class="app post">
+          <q>Avant de parler aux autres, on s'écoute un instant.</q>
+          <div class="who"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FBF3E4"/><g transform="translate(4 4) scale(.875)"><use href="#pastille"/></g></svg><span>@souffle · publication carrée</span></div>
+        </div>
+      </div>
+      <div class="app ui">
+        <div class="phone">
+          <header><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#marque"/></svg><span class="tag" style="background:var(--creme)">Aujourd'hui</span></header>
+          <h4>Bonjour.<br>Comment respires-tu ?</h4>
+          <p>Trois rituels courts pour se retrouver.</p>
+          <div class="rituel"><i style="background:var(--visage)"></i><div>Se poser<small>Soi · 3 min</small></div></div>
+          <div class="rituel"><i style="background:var(--soleil)"></i><div>Appeler quelqu'un<small>Les autres · 10 min</small></div></div>
+          <div class="rituel"><i style="background:var(--halo)"></i><div>Marcher dehors<small>Nature · 20 min</small></div></div>
+          <button class="cta" type="button">Commencer</button>
+        </div>
+        <div class="elts">
+          <span class="kicker" style="color:#5b6366">Éléments d'interface</span>
+          <div class="row"><button class="cta" type="button">Bouton principal</button><button class="ghost" type="button">Secondaire</button></div>
+          <div class="row">
+            <span class="tag" style="background:var(--soleil);color:var(--sapin)">Soi</span>
+            <span class="tag" style="background:var(--violet);color:var(--creme)">Les autres</span>
+            <span class="tag" style="background:var(--mousse);color:var(--creme)">Nature</span>
+          </div>
+          <div class="respire" id="respire"><span class="dot"></span><div><b>Une respiration</b><br><span style="font-size:14px">Survolez ou touchez : la pastille inspire 4 s, expire 4 s.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="credits">
+  <div class="wrap">
+    <p><b>Source.</b> Cette piste part d'une illustration trouvée sur Pinterest (<a href="https://pin.it/53jAUZfFi">l'épingle</a>), signée « Les Sapeurs ». L'image elle-même n'est pas reprise ici : seules la palette, mesurée dessus, et l'intention (yeux fermés, visage en dégradé, halo) ont servi. Le symbole, les portraits et la mise en page sont dessinés de zéro.</p>
+    <p><b>Nom.</b> « Souffle » est un nom de travail, à remplacer par le vôtre : il n'apparaît que dans le texte, le système n'en dépend pas.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ——— Portraits : halo, visage, teinte et yeux tirés d'une graine ———
+  const NS = 'http://www.w3.org/2000/svg';
+  const fonds = ['#F1A923', '#F2DFC0', '#F1A923', '#0B2635', '#F1A923', '#F2DFC0'];
+  const peaux = [
+    ['#E8443E', '#DE355F', '#4731A1', '#1E3489'],
+    ['#F07A3A', '#E8443E', '#B0306A', '#4731A1'],
+    ['#DE355F', '#9B2F86', '#4731A1', '#1E3489'],
+    ['#E8443E', '#C8335A', '#6A2E9C', '#2A2F7A'],
+    ['#F09A3E', '#E8443E', '#DE355F', '#4731A1'],
+  ];
+  const halos = [['#1F7A6C', '#0B2635'], ['#2E8A5E', '#0F3A2E'], ['#196862', '#0B2635'], ['#3C6E8F', '#0B2635']];
+
+  function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+  function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  function portrait(seed, i) {
+    const r = rng(seed);
+    const s = el('svg', { viewBox: '0 0 200 200', role: 'img', 'aria-label': 'Portrait aux yeux fermés' });
+    const id = 'p' + seed + '_' + i;
+    const fond = fonds[i % fonds.length];
+    const peau = peaux[Math.floor(r() * peaux.length)];
+    const halo = halos[Math.floor(r() * halos.length)];
+    const defs = el('defs', {});
+    const lg = el('linearGradient', { id: id + 'v', x1: 0, y1: 0, x2: 0, y2: 1 });
+    peau.forEach((c, k) => lg.appendChild(el('stop', { offset: [0, .34, .7, 1][k], 'stop-color': c })));
+    const rg = el('radialGradient', { id: id + 'h', cx: .5, cy: .3, r: .7 });
+    rg.appendChild(el('stop', { offset: 0, 'stop-color': halo[0] }));
+    rg.appendChild(el('stop', { offset: 1, 'stop-color': halo[1] }));
+    const f = el('filter', { id: id + 'f', x: '-20%', y: '-20%', width: '140%', height: '140%' });
+    f.appendChild(el('feTurbulence', { type: 'fractalNoise', baseFrequency: (0.5 + r() * 0.6).toFixed(2), numOctaves: 2, seed: Math.floor(r() * 99) }));
+    f.appendChild(el('feDisplacementMap', { in: 'SourceGraphic', scale: (4 + r() * 8).toFixed(1), xChannelSelector: 'R', yChannelSelector: 'G' }));
+    defs.append(lg, rg, f);
+    s.appendChild(defs);
+    s.appendChild(el('rect', { width: 200, height: 200, fill: fond }));
+
+    // halo : rond, haut (chignon) ou large
+    const kind = Math.floor(r() * 4);
+    const g = el('g', { filter: `url(#${id}f)`, fill: `url(#${id}h)` });
+    if (kind === 0) g.appendChild(el('circle', { cx: 100, cy: 96, r: 72 + r() * 14 }));
+    else if (kind === 1) { g.appendChild(el('ellipse', { cx: 100, cy: 92, rx: 82, ry: 66 })); }
+    else if (kind === 2) { g.appendChild(el('circle', { cx: 100, cy: 34, r: 26 })); g.appendChild(el('ellipse', { cx: 100, cy: 96, rx: 58, ry: 52 })); }
+    else { g.appendChild(el('rect', { x: 34, y: 34, width: 132, height: 150, rx: 60 })); }
+    s.appendChild(g);
+
+    // cou puis visage
+    const w = 88 + r() * 24, h = 112 + r() * 22, x = 100 - w / 2, y = 196 - h - 18;
+    s.appendChild(el('rect', { x: 100 - w * .22, y: y + h - 30, width: w * .44, height: 60, fill: peau[3] }));
+    s.appendChild(el('rect', { x, y, width: w, height: h, rx: Math.min(w / 2, 40 + r() * 20), fill: `url(#${id}v)` }));
+    const ey = y + h * (.38 + r() * .06), ew = 10 + r() * 4, gap = w * .2;
+    const d = `M${100 - gap - ew} ${ey}q${ew} ${ew * .9} ${ew * 2} 0M${100 + gap - ew} ${ey}q${ew} ${ew * .9} ${ew * 2} 0`;
+    s.appendChild(el('path', { d, fill: 'none', stroke: '#0B2635', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+    if (r() > .5) s.appendChild(el('path', { d: `M${100 - 9} ${ey + h * .3}q9 5 18 0`, fill: 'none', stroke: '#0B2635', 'stroke-opacity': .5, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    return s;
+  }
+
+  const box = document.getElementById('portraits');
+  let base = 7;
+  function draw() {
+    box.replaceChildren();
+    for (let i = 0; i < 6; i++) box.appendChild(portrait(base * 1009 + i * 7919 + 1, i));
+  }
+  draw();
+  document.getElementById('regen').addEventListener('click', () => { base = Math.floor(Math.random() * 1e6) + 1; draw(); });
+
+  const rs = document.getElementById('respire');
+  const on = () => rs.classList.add('on'), off = () => rs.classList.remove('on');
+  rs.addEventListener('mouseenter', on); rs.addEventListener('mouseleave', off);
+  rs.addEventListener('click', () => rs.classList.toggle('on'));
+})();
+</script>
+</body>
+</html>
